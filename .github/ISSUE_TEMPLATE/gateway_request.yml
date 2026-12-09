@@ -1,0 +1,23 @@
+name: Gateway request
+description: Ask for, or offer to build, a new payment gateway
+labels: [enhancement]
+body:
+  - type: input
+    id: gateway
+    attributes:
+      label: Gateway
+      placeholder: Nagad, SSLCommerz, Rocket, Upay, aamarPay ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I'd like to build it
+        - label: I have sandbox credentials or docs to share
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links to the gateway's docs, known quirks, what your project needs.

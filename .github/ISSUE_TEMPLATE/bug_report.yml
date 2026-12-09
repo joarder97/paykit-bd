@@ -1,0 +1,30 @@
+name: Bug report
+description: Something paykit-bd does wrong
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: paykit-bd version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options: [bKash sandbox, bKash live, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Include the call you made and the error or response. Remove credentials, tokens and customer phone numbers first.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps or code to reproduce
+      render: ts

@@ -1,5 +1,11 @@
 # paykit-bd
 
+[![npm](https://img.shields.io/npm/v/paykit-bd)](https://www.npmjs.com/package/paykit-bd)
+[![CI](https://github.com/joarder97/paykit-bd/actions/workflows/ci.yml/badge.svg)](https://github.com/joarder97/paykit-bd/actions/workflows/ci.yml)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![good first issues](https://img.shields.io/github/issues/joarder97/paykit-bd/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/joarder97/paykit-bd/labels/good%20first%20issue)
+
 Typed, zero-dependency payment clients for Bangladeshi gateways. bKash tokenized
 checkout today; the provider seam is there so Nagad and SSLCommerz slot in
 without rewriting order handling.
@@ -162,6 +168,22 @@ register a listener URL against a live merchant account. The SNS verification is
 tested against signatures generated with a real RSA key the same way Amazon
 generates them, but no message from bKash itself has passed through it. If you
 wire one up, an issue saying whether it verified would be useful.
+
+## Contributing
+
+paykit-bd is meant to be the payment library every Bangladeshi developer reaches
+for, and it needs more hands to get there:
+
+- **Nagad and SSLCommerz clients.** The seam is ready, and
+  [docs/adding-a-provider.md](docs/adding-a-provider.md) walks through it.
+- **Field reports.** If you ran a real payment, refund or IPN through paykit-bd,
+  [say whether it worked](https://github.com/joarder97/paykit-bd/issues/new?template=field_report.yml).
+- **Examples and docs**, including in Bangla.
+
+Start with the [good first issues](https://github.com/joarder97/paykit-bd/labels/good%20first%20issue)
+and [CONTRIBUTING.md](CONTRIBUTING.md). First-time open-source contributors are very welcome.
+
+If paykit-bd saved you time, a star helps other developers find it.
 
 ## License
 

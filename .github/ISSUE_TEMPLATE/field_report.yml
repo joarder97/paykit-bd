@@ -1,0 +1,24 @@
+name: Field report
+description: "It worked (or didn't) against a real gateway: tell us"
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some paths have only been verified against recorded responses, not a live account (see *Status* in the README). A short report from a real integration is hugely useful.
+  - type: checkboxes
+    id: paths
+    attributes:
+      label: What did you run for real?
+      options:
+        - label: Completed payment (execute)
+        - label: Refund
+        - label: Agreement / PIN-only repeat payment
+        - label: Inbound IPN webhook verified
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Did it work? Anything surprising? Remove credentials and customer data.
+    validations:
+      required: true
