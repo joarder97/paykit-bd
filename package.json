@@ -1,6 +1,6 @@
 {
   "name": "paykit-bd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed, zero-dependency payment clients for Bangladeshi gateways. bKash tokenized checkout with a correct token lifecycle and real AWS SNS webhook verification.",
   "keywords": [
     "bkash",
