@@ -6,6 +6,8 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![good first issues](https://img.shields.io/github/issues/joarder97/paykit-bd/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/joarder97/paykit-bd/labels/good%20first%20issue)
 
+**English** · [বাংলা](docs/README.bn.md)
+
 Typed, zero-dependency payment clients for Bangladeshi gateways. bKash tokenized
 checkout today; the provider seam is there so Nagad and SSLCommerz slot in
 without rewriting order handling.
