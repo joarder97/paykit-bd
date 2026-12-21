@@ -84,6 +84,50 @@ account. Two consequences worth designing around:
 acquisitions per rolling hour — a runaway loop should fail locally, not earn an
 hour-long block.
 
+### Putting the budget on a health endpoint
+
+`bkash.tokenBudget()` reports the current rolling hour without calling bKash,
+so reading it spends none of the budget:
+
+```json
+{ "refreshesUsed": 1, "refreshesAllowed": 2, "acquisitionsUsed": 2 }
+```
+
+`refreshesUsed` is how many Refresh Token calls were made in the last hour and
+`refreshesAllowed` is the cap (`maxRefreshesPerHour`, default `2`).
+`acquisitionsUsed` counts every token acquisition in the last hour, grants
+included. With the default in-process token store this only covers the current
+process; use a shared token store if several instances share one merchant
+account, or each instance will under-report the account-wide total.
+
+Express:
+
+```ts
+// `bkash` is your existing BkashClient instance.
+app.get("/health/bkash", async (_req, res) => {
+  res.json(await bkash.tokenBudget());
+});
+```
+
+Next.js route handler:
+
+```ts
+// app/api/health/bkash/route.ts
+// `bkash` is your existing BkashClient instance.
+export async function GET() {
+  return Response.json(await bkash.tokenBudget());
+}
+```
+
+Alarm on `refreshesUsed` reaching `refreshesAllowed` — `2` of `2` with the
+default config. That does not mean you are blocked yet: the next renewal falls
+back to a fresh Grant instead of refreshing. It does mean there is no refresh
+slack left this hour, so if it happens repeatedly something is renewing far
+more often than a one-hour token should need. Treat `acquisitionsUsed` climbing
+well past `2` the same way — a healthy integration needs one or two
+acquisitions an hour, and the client refuses further acquisitions at ten.
+Keep the endpoint internal, like any other metrics endpoint.
+
 ## Error envelopes
 
 Four shapes, all observed in the sandbox:
